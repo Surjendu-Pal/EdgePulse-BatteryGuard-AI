@@ -1,0 +1,56 @@
+{
+  "model_name": "EdgePulse BatteryGuard AI - MVP Anomaly Model",
+  "model_type": "IsolationForest",
+  "features": [
+    "voltage",
+    "current",
+    "temperature",
+    "soc",
+    "charge_rate_c",
+    "internal_resistance_proxy",
+    "temp_rise_rate",
+    "voltage_delta_from_pack_avg",
+    "temp_delta_from_pack_avg",
+    "cell_imbalance_score"
+  ],
+  "training_rows_normal_only": 3500,
+  "test_rows": 1881,
+  "confusion_matrix": [
+    [
+      930,
+      70
+    ],
+    [
+      0,
+      881
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 1.0,
+      "recall": 0.93,
+      "f1-score": 0.9637305699481865,
+      "support": 1000.0
+    },
+    "1": {
+      "precision": 0.9263932702418507,
+      "recall": 1.0,
+      "f1-score": 0.9617903930131004,
+      "support": 881.0
+    },
+    "accuracy": 0.9627857522594365,
+    "macro avg": {
+      "precision": 0.9631966351209253,
+      "recall": 0.9650000000000001,
+      "f1-score": 0.9627604814806434,
+      "support": 1881.0
+    },
+    "weighted avg": {
+      "precision": 0.9655249713360289,
+      "recall": 0.9627857522594365,
+      "f1-score": 0.9628218533719979,
+      "support": 1881.0
+    }
+  },
+  "important_note": "This is a hackathon MVP model trained on synthetic data. Use it for demo, then retrain with real EV battery datasets."
+}
